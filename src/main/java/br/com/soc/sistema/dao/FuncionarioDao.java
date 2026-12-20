@@ -27,7 +27,7 @@ public class FuncionarioDao extends Dao {
 	}
 	
 	public void updateFuncionario(FuncionarioVo funcionarioVo) {
-		StringBuilder query = new StringBuilder ("UPDATE funcionario SET nm_funcionario  = ? WHERE rowid = ?");
+		StringBuilder query = new StringBuilder ("UPDATE funcionario SET nm_funcionario = ? WHERE rowid = ?");
 		try(
 				Connection con = getConexao();
 				PreparedStatement  ps = con.prepareStatement(query.toString())){
@@ -35,6 +35,20 @@ public class FuncionarioDao extends Dao {
 					int i = 1;
 					ps.setString(i++, funcionarioVo.getNome());
 					ps.setInt(i++, Integer.parseInt(funcionarioVo.getRowid()));
+					ps.executeUpdate();
+				}catch (SQLException e) {
+					e.printStackTrace();
+				}
+	}
+	
+	public void deleteFuncionario(Integer codigo) {
+		StringBuilder query = new StringBuilder ("DELETE FROM funcionario WHERE rowid = ?");
+		try(
+				Connection con = getConexao();
+				PreparedStatement  ps = con.prepareStatement(query.toString())){
+					
+					int i = 1;
+					ps.setInt(i++, codigo);
 					ps.executeUpdate();
 				}catch (SQLException e) {
 					e.printStackTrace();

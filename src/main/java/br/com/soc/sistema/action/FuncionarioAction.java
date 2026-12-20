@@ -54,6 +54,15 @@ public class FuncionarioAction extends Action {
 		return INPUT;
 	}
 	
+	public String excluir() {
+		if(funcionarioVo.getRowid() == null || funcionarioVo.getRowid().isEmpty())
+			return REDIRECT;
+		
+		business.excluirFuncionario(funcionarioVo.getRowid());
+		
+		return REDIRECT;
+	}
+	
 	public List<OpcoesComboBuscar> getListaOpcoesCombo(){
 		return Arrays.asList(OpcoesComboBuscar.values());
 	}

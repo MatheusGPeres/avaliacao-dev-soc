@@ -57,8 +57,12 @@
 									<a href="${editar}" class="btn btn-warning text-white">
 										<s:text name="label.editar"/>
 									</a>
+									
+									<s:url action="excluirFuncionarios" var="urlExcluir">
+										<s:param name="funcionarioVo.rowid" value="rowid"></s:param>
+									</s:url>
 
-									<a href="#" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#confirmarExclusao">
+									<a href="#" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#confirmarExclusao" data-url="${urlExcluir}">
 										<s:text name="label.excluir"/>
 									</a>
 								</td>
@@ -114,5 +118,12 @@
 		</div>
 		
 		<script src="webjars/bootstrap/5.1.3/js/bootstrap.bundle.min.js"></script>
+		<script>
+			var janela = document.getElementById('confirmarExclusao');
+			janela.addEventListener('show.bs.modal', function (evento) {
+				var botaoClicado = evento.relatedTarget;
+				document.getElementById('excluir').href = botaoClicado.getAttribute('data-url');
+			});
+		</script>
 	</body>
 </html>
