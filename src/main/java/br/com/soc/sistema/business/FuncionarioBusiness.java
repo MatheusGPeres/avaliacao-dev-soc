@@ -22,16 +22,27 @@ public class FuncionarioBusiness {
 	}	
 	
 	public void salvarFuncionario(FuncionarioVo funcionarioVo) {
+		validarNome(funcionarioVo);
 		try {
-			if(funcionarioVo.getNome().isEmpty())
-				throw new IllegalArgumentException("Nome nao pode ser em branco");
-			
 			dao.insertFuncionario(funcionarioVo);
 		} catch (Exception e) {
 			throw new BusinessException("Nao foi possivel realizar a inclusao do registro");
 		}
-		
-	}	
+	}
+
+	public void atualizarFuncionario(FuncionarioVo funcionarioVo) {
+		validarNome(funcionarioVo);
+		try {
+			dao.updateFuncionario(funcionarioVo);
+		} catch (Exception e) {
+			throw new BusinessException("Nao foi possivel realizar a alteracao do registro");
+		}
+	}
+
+	private void validarNome(FuncionarioVo funcionarioVo) {
+		if(funcionarioVo.getNome() == null || funcionarioVo.getNome().trim().isEmpty())
+			throw new BusinessException("Nome nao pode ser em branco");
+	}
 	
 	public List<FuncionarioVo> filtrarFuncionarios(FuncionarioFilter filter){
 		List<FuncionarioVo> funcionarios = new ArrayList<>();

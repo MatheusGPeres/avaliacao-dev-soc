@@ -35,8 +35,12 @@ public class FuncionarioAction extends Action {
 	public String novo() {
 		if(funcionarioVo.getNome() == null)
 			return INPUT;
+		if(funcionarioVo.getRowid() == null || funcionarioVo.getRowid().isEmpty()) {
+			business.salvarFuncionario(funcionarioVo);
+		}else {
+			business.atualizarFuncionario(funcionarioVo);
+		}
 		
-		business.salvarFuncionario(funcionarioVo);
 		
 		return REDIRECT;
 	}
