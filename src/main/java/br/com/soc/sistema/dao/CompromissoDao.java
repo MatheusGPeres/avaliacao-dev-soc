@@ -128,4 +128,24 @@ public class CompromissoDao extends Dao {
 		vo.setHorario(rs.getTime("hr_compromisso").toLocalTime().toString());
 		return vo;
 	}
+	
+	public int countByAgenda(Integer codigoAgenda) {
+		StringBuilder query = new StringBuilder("SELECT COUNT(*) total FROM compromisso WHERE cd_agenda = ?");
+		
+		try(
+				Connection con = getConexao();
+				PreparedStatement ps = con.prepareStatement(query.toString())){
+			
+				int i = 1;
+				ps.setInt(i, codigoAgenda);
+				
+				try(ResultSet rs = ps.executeQuery()){
+					rs.next();
+					return rs.getInt("total");
+				}	
+		}catch(SQLException e) {
+			e.printStackTrace();
+		}
+		return 0;
+	}	
 }
