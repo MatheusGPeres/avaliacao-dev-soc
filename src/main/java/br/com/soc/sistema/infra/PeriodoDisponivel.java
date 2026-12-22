@@ -1,5 +1,6 @@
 package br.com.soc.sistema.infra;
 
+import java.time.LocalTime;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
@@ -11,6 +12,8 @@ public enum PeriodoDisponivel {
 	MANHA("1", "Manhã"),
 	TARDE("2", "Tarde"),
 	AMBOS("3", "Ambos");
+	
+	private static final LocalTime FIM_DA_TARDE = LocalTime.of(18, 0);
 	
 	private String codigo;
 	private String descricao;
@@ -48,5 +51,20 @@ public enum PeriodoDisponivel {
 	
 	public String getDescricao() {
 		return descricao;
+	}
+	
+	public boolean permiteHorario(LocalTime horario) {
+		if(!horario.isBefore(FIM_DA_TARDE))
+			return false;
+
+		boolean horarioDaManha = horario.isBefore(LocalTime.NOON);
+
+		if(this == MANHA)
+			return horarioDaManha;
+
+		if(this == TARDE)
+			return !horarioDaManha;
+
+		return true;
 	}
 }

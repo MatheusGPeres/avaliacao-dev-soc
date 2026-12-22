@@ -7,6 +7,7 @@ import java.util.List;
 
 import br.com.soc.sistema.dao.CompromissoDao;
 import br.com.soc.sistema.exception.BusinessException;
+import br.com.soc.sistema.infra.PeriodoDisponivel;
 import br.com.soc.sistema.vo.AgendaVo;
 import br.com.soc.sistema.vo.CompromissoVo;
 
@@ -84,6 +85,10 @@ public class CompromissoBusiness {
 		} catch (DateTimeParseException e) {
 			throw new BusinessException("Data ou horario invalido");
 		}
+		
+		PeriodoDisponivel periodo = PeriodoDisponivel.buscarPor(agenda.getPeriodoDisponivel());
+		if(!periodo.permiteHorario(LocalTime.parse(compromissoVo.getHorario())))
+			throw new BusinessException("Horario fora do periodo disponivel da agenda (" + periodo.getDescricao() + ")");
 	}
 
 	private boolean estaVazio(String valor) {
