@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import br.com.soc.sistema.dao.FuncionarioDao;
+import br.com.soc.sistema.dao.CompromissoDao;
 import br.com.soc.sistema.exception.BusinessException;
 import br.com.soc.sistema.filter.FuncionarioFilter;
 import br.com.soc.sistema.vo.FuncionarioVo;
@@ -12,20 +13,22 @@ import br.com.soc.sistema.vo.FuncionarioVo;
 public class FuncionarioBusiness {
 
 	private static final String FOI_INFORMADO_CARACTER_NO_LUGAR_DE_UM_NUMERO = "Foi informado um caracter no lugar de um numero";
-	private FuncionarioDao dao;
+	private FuncionarioDao funcionarioDao;
+	private CompromissoDao compromissoDao;
 	
 	public FuncionarioBusiness() {
-		this.dao = new FuncionarioDao();
+		this.funcionarioDao = new FuncionarioDao();
+		this.compromissoDao = new CompromissoDao();
 	}
 	
 	public List<FuncionarioVo> trazerTodosOsFuncionarios(){
-		return dao.findAllFuncionarios();
+		return funcionarioDao.findAllFuncionarios();
 	}	
 	
 	public void salvarFuncionario(FuncionarioVo funcionarioVo) {
 		validarNome(funcionarioVo);
 		try {
-			dao.insertFuncionario(funcionarioVo);
+			funcionarioDao.insertFuncionario(funcionarioVo);
 		} catch (Exception e) {
 			throw new BusinessException("Nao foi possivel realizar a inclusao do registro");
 		}
@@ -34,7 +37,7 @@ public class FuncionarioBusiness {
 	public void atualizarFuncionario(FuncionarioVo funcionarioVo) {
 		validarNome(funcionarioVo);
 		try {
-			dao.updateFuncionario(funcionarioVo);
+			funcionarioDao.updateFuncionario(funcionarioVo);
 		} catch (Exception e) {
 			throw new BusinessException("Nao foi possivel realizar a alteracao do registro");
 		}
@@ -43,7 +46,8 @@ public class FuncionarioBusiness {
 	public void excluirFuncionario(String codigo) {
 		try {
 			Integer cod = Integer.parseInt(codigo);
-			dao.deleteFuncionario(cod);
+			compromissoDao.deleteByFuncionario(cod);
+			funcionarioDao.deleteFuncionario(cod);
 		}catch (NumberFormatException e) {
 			throw new BusinessException(FOI_INFORMADO_CARACTER_NO_LUGAR_DE_UM_NUMERO);
 		}
@@ -61,14 +65,14 @@ public class FuncionarioBusiness {
 			case ID:
 				try {
 					Integer codigo = Integer.parseInt(filter.getValorBusca());
-					funcionarios.add(dao.findByCodigo(codigo));
+					funcionarios.add(funcionarioDao.findByCodigo(codigo));
 				}catch (NumberFormatException e) {
 					throw new BusinessException(FOI_INFORMADO_CARACTER_NO_LUGAR_DE_UM_NUMERO);
 				}
 			break;
 
 			case NOME:
-				funcionarios.addAll(dao.findAllByNome(filter.getValorBusca()));
+				funcionarios.addAll(funcionarioDao.findAllByNome(filter.getValorBusca()));
 			break;
 		}
 		
@@ -78,7 +82,7 @@ public class FuncionarioBusiness {
 	public FuncionarioVo buscarFuncionarioPor(String codigo) {
 		try {
 			Integer cod = Integer.parseInt(codigo);
-			return dao.findByCodigo(cod);
+			return funcionarioDao.findByCodigo(cod);
 		}catch (NumberFormatException e) {
 			throw new BusinessException(FOI_INFORMADO_CARACTER_NO_LUGAR_DE_UM_NUMERO);
 		}

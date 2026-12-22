@@ -72,6 +72,20 @@ public class CompromissoDao extends Dao {
 			e.printStackTrace();
 		}
 	}
+	
+	public void deleteByFuncionario(Integer codigoFuncionario) {
+		StringBuilder query = new StringBuilder("DELETE FROM compromisso WHERE cd_funcionario = ?");
+		try(
+				Connection con = getConexao();
+				PreparedStatement ps = con.prepareStatement(query.toString())){
+			
+				int i = 1;
+				ps.setInt(i,codigoFuncionario);
+				ps.executeUpdate();
+		}catch(SQLException e) {
+			e.printStackTrace();
+		}
+	}
 
 	public List<CompromissoVo> findAllCompromissos(){
 		StringBuilder query = new StringBuilder(SELECT_COMPROMISSO)
