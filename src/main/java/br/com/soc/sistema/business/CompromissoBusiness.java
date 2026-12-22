@@ -58,6 +58,25 @@ public class CompromissoBusiness {
 			throw new BusinessException(FOI_INFORMADO_CARACTER_NO_LUGAR_DE_UM_NUMERO);
 		}
 	}
+	
+	public List<CompromissoVo> gerarRelatorio(String dataInicial, String dataFinal) {
+		if(estaVazio(dataInicial) || estaVazio(dataFinal))
+			throw new BusinessException("Data inicial e data final sao obrigatorias");
+
+		LocalDate inicial;
+		LocalDate fim;
+		try {
+			inicial = LocalDate.parse(dataInicial);
+			fim = LocalDate.parse(dataFinal);
+		} catch (DateTimeParseException e) {
+			throw new BusinessException("Data inicial ou final invalida");
+		}
+
+		if(inicial.isAfter(fim))
+			throw new BusinessException("Data inicial nao pode ser maior que a data final");
+
+		return dao.findByPeriodo(dataInicial, dataFinal);
+	}
 
 	private void validarCompromisso(CompromissoVo compromissoVo) {
 		if(estaVazio(compromissoVo.getCodigoFuncionario()))

@@ -106,6 +106,32 @@ public class CompromissoDao extends Dao {
 
 		return Collections.emptyList();
 	}
+	
+	public List<CompromissoVo> findByPeriodo(String dataInicial, String dataFinal){
+		StringBuilder query = new StringBuilder(SELECT_COMPROMISSO)
+								.append("WHERE c.dt_compromisso BETWEEN ? AND ? ORDER BY c.dt_compromisso, c.hr_compromisso");
+		
+		try(
+				Connection con = getConexao();
+				PreparedStatement ps = con.prepareStatement(query.toString())){
+				
+				int i = 1;
+				ps.setDate(i++, Date.valueOf(LocalDate.parse(dataInicial)));
+				ps.setDate(i++, Date.valueOf(LocalDate.parse(dataFinal)));
+				
+				try(ResultSet rs = ps.executeQuery()){
+					List<CompromissoVo> compromissos = new ArrayList<>();
+					while (rs.next()) {
+						compromissos.add(montarCompromisso(rs));
+					}
+					return compromissos;
+				}
+			}catch (SQLException e) {
+				e.printStackTrace();
+			}
+
+			return Collections.emptyList();
+		}
 
 	public CompromissoVo findByCodigo(Integer codigo){
 		StringBuilder query = new StringBuilder(SELECT_COMPROMISSO)

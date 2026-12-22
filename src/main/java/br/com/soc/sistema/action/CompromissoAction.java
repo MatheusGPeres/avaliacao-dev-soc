@@ -15,6 +15,9 @@ public class CompromissoAction extends Action {
 	private List<CompromissoVo> compromissos = new ArrayList<>();
 	private CompromissoBusiness business = new CompromissoBusiness();
 	private CompromissoVo compromissoVo = new CompromissoVo();
+	private String dataInicial;
+	private String dataFinal;
+	private List<CompromissoVo> relatorio = new ArrayList<>();
 
 	public String todos() {
 		compromissos.addAll(business.trazerTodosOsCompromissos());
@@ -51,6 +54,39 @@ public class CompromissoAction extends Action {
 		business.excluirCompromisso(compromissoVo.getRowid());
 
 		return REDIRECT;
+	}
+
+	public String relatorio() {
+		if(dataInicial == null && dataFinal == null)
+			return "relatorio";
+
+		relatorio = business.gerarRelatorio(dataInicial, dataFinal);
+
+		return "relatorio";
+	}
+
+	public String getDataInicial() {
+		return dataInicial;
+	}
+
+	public void setDataInicial(String dataInicial) {
+		this.dataInicial = dataInicial;
+	}
+
+	public String getDataFinal() {
+		return dataFinal;
+	}
+
+	public void setDataFinal(String dataFinal) {
+		this.dataFinal = dataFinal;
+	}
+
+	public List<CompromissoVo> getRelatorio() {
+		return relatorio;
+	}
+
+	public void setRelatorio(List<CompromissoVo> relatorio) {
+		this.relatorio = relatorio;
 	}
 
 	public List<FuncionarioVo> getListaFuncionarios() {

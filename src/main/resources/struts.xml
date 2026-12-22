@@ -26,6 +26,7 @@
 			<result name="success">/compromisso/cadCompromisso_b.jsp</result>
 			<result name="input">/compromisso/cadCompromisso_i.jsp</result>
 			<result name="redirect" type="redirectAction">todosCompromissos</result>
+			<result name="relatorio">/compromisso/relatorioCompromisso.jsp</result>
 		</action>
     </package>
 
