@@ -62,11 +62,11 @@ Os passos abaixo descrevem a operação para clonar o projeto para a sua máquin
     Ex: c:\avaliacaoDev
 
 - Digite "git clone" ( sem as aspas ), e cole a URL abaixo:
-``` https://code-commit-public-at-199807956881:9EIl03WdaNtYgqodZOOsGBjY14ZUR8f9okxICwJ6Mxo=@git-codecommit.sa-east-1.amazonaws.com/v1/repos/AvaliacaoDev ```
+``` https://code-commit-public-at-<credencial removida>@git-codecommit.sa-east-1.amazonaws.com/v1/repos/AvaliacaoDev ```
 
 - Sua linha de comando deve ficar como abaixo:
 
-> $ git clone https://code-commit-public-at-199807956881:9EIl03WdaNtYgqodZOOsGBjY14ZUR8f> 9okxICwJ6Mxo=@git-codecommit.sa-east-1.amazonaws.com/v1/repos/AvaliacaoDev
+> $ git clone https://code-commit-public-at-<credencial removida>@git-codecommit.sa-east-1.amazonaws.com/v1/repos/AvaliacaoDev
 > Press Enter to create your local clone.
 
 - Após pressionar "Enter", o projeto será baixado e estará disponível na pasta selecionada
