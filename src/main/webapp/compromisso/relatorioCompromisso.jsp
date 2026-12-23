@@ -39,6 +39,17 @@
 						<a href="${voltar}" class="btn btn-secondary">
 							<s:text name="label.voltar"/>
 						</a>
+						
+						<s:if test="dataInicial != null">
+							<s:url action="exportarCompromissos" var="urlExportar">
+								<s:param name="dataInicial" value="dataInicial"/>
+								<s:param name="dataFinal" value="dataFinal"/>
+							</s:url>
+						
+							<a href="${urlExportar}" class="btn btn-success">
+								<s:text name="label.exportar"/>
+							</a>
+						</s:if>
 					</div>
 				</div>
 			</s:form>

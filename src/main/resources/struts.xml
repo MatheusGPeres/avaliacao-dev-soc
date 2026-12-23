@@ -27,6 +27,11 @@
 			<result name="input">/compromisso/cadCompromisso_i.jsp</result>
 			<result name="redirect" type="redirectAction">todosCompromissos</result>
 			<result name="relatorio">/compromisso/relatorioCompromisso.jsp</result>
+			<result name="exportar" type="stream">
+				<param name="contentType">application/vnd.openxmlformats-officedocument.spreadsheetml.sheet</param>
+				<param name="inputName">arquivo</param>
+				<param name="contentDisposition">attachment;filename="relatorio-compromissos.xlsx"</param>
+			</result>
 		</action>
     </package>
 
